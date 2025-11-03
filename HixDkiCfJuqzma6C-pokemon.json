@@ -1,0 +1,567 @@
+{
+  "name": "pokemon",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "07a3f522-c5a7-4d25-8668-19181c00460c",
+              "name": "nome",
+              "value": "={{ $json.nome.trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "9fae3a0b-26d2-47ea-b80e-569ff8d88fc2",
+              "name": "e-mail",
+              "value": "={{ $json['e-mail'].toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "f29f8e8b-fd19-4d4e-9b58-b108c07fb425",
+              "name": "Dia e Hora",
+              "value": "={{ $now.format('yyyy-MM-dd H:mm')}}",
+              "type": "string"
+            },
+            {
+              "id": "23cac5e5-f9c6-48b2-8fa7-8af55764c12f",
+              "name": "id",
+              "value": "={{ Date.now() + \"_\" + $json['e-mail'].toLowerCase() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "7fb25f4f-5573-40b0-b223-db33ff9316d1",
+      "name": "Edita Campos"
+    },
+    {
+      "parameters": {
+        "formTitle": "Forms de Cria",
+        "formDescription": "Aque formulário firmeza",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "nome",
+              "placeholder": "Digite seu nome",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "e-mail",
+              "fieldType": "email",
+              "placeholder": "Digite seu e-mail",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Produto",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Website"
+                  },
+                  {
+                    "option": "Aplicativo"
+                  },
+                  {
+                    "option": "Painel do Cliente"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Assunto",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Feedback"
+                  },
+                  {
+                    "option": "Dúvida"
+                  },
+                  {
+                    "option": "Problema Técnico"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Mensagem",
+              "fieldType": "textarea",
+              "placeholder": "Digite sua mensagem",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "21b96e8c-261c-4beb-8d43-ce5d7f59bfa2",
+      "name": "Envia Formulários",
+      "webhookId": "9c18772d-814b-4338-b673-440e1ad7c40b"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Assunto }}",
+                    "rightValue": "Problema Técnico",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "3644744e-3fb6-498b-92ad-09b6c945d83c"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c42051ef-6804-45e5-8d91-e8d44918a827",
+                    "leftValue": "={{ $json.Assunto }}",
+                    "rightValue": "Dúvida",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "145b48f8-c767-423e-bf64-536b53afd774",
+                    "leftValue": "={{ $json.Assunto }}",
+                    "rightValue": "Feedback",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "3f4b183d-a1c5-4469-93df-a29857c41999",
+      "name": "Define Prioridade"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "87018162-6c4f-4485-b911-80571f0d267a",
+              "name": "Prioridade",
+              "value": "Baixa",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        192
+      ],
+      "id": "70cf5b51-e3b5-49c4-94c9-d9d38bef13fa",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "312c000a-3ea0-40bb-91aa-237b90e454a2",
+              "name": "Prioridade",
+              "value": "Média",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        64
+      ],
+      "id": "a3c7b90b-98cc-4239-97e1-078d40d29298",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ed4fd9e9-03bc-4ea4-989e-d0ad387ca258",
+              "name": "Prioridade",
+              "value": "Alta",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        -96
+      ],
+      "id": "01edcead-e39a-42bf-9978-c4b47c6c2149",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1744,
+        224
+      ],
+      "id": "0287aee0-6332-4f49-828b-81d1a787eb1b",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3ae1a7a6-9a1d-4707-a52d-90448d59ef99",
+              "name": "log_final",
+              "value": "=Chamado de {{ $json.nome }} com prioridade {{ $json.Prioridade }}. ID: {{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2032,
+        16
+      ],
+      "id": "10ac235c-c40c-4387-bad9-6d4e56815135",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1040,
+        -128
+      ],
+      "id": "2dbcf86e-b084-4b45-80a5-7cadf5e28011",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1408,
+        -80
+      ],
+      "id": "af520c40-05dc-46e5-9c15-7ae5a1d7dd8a",
+      "name": "Wait",
+      "webhookId": "ad539193-f1ba-4379-ad9a-178671bdf17e"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "Produto",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        832,
+        -96
+      ],
+      "id": "eaf6b555-e1b9-46e3-bd70-1600fd5992f3",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aa5d7cbc-df3f-46e0-b4c9-e60e946a1e4a",
+              "name": "Problema Relatado",
+              "value": "=Problema Relatado: {{ $json.Produto }}, dia: {{ $('Edit Fields2').item.json['Dia e Hora'] }} , ID: {{ $('Edit Fields2').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "10fa4308-573b-4c5f-a41f-4709e224c203",
+              "name": "ID",
+              "value": "={{ $('Edit Fields2').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "12be2089-bb71-48ec-a86f-6c7e21657fed",
+              "name": "Data e Hora",
+              "value": "={{ $('Edit Fields2').item.json['Dia e Hora'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1248,
+        -224
+      ],
+      "id": "d91f4b01-bfb6-473b-9057-2a11755ef156",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1456,
+        -224
+      ],
+      "id": "b02274f9-3b9f-4ca1-abc4-13dfddb7a43b",
+      "name": "Convert to File"
+    }
+  ],
+  "connections": {
+    "Edita Campos": {
+      "main": [
+        [
+          {
+            "node": "Define Prioridade",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envia Formulários": {
+      "main": [
+        [
+          {
+            "node": "Edita Campos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define Prioridade": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {
+    "Envia Formulários": [
+      {
+        "json": {
+          "nome": "l",
+          "e-mail": "tevao2003@gmail.com",
+          "Produto": [
+            "Aplicativo"
+          ],
+          "Assunto": "Problema Técnico",
+          "Mensagem": "ok",
+          "submittedAt": "2025-10-08T11:39:53.297-03:00",
+          "formMode": "test"
+        }
+      }
+    ]
+  },
+  "triggerCount": 1,
+  "meta": null
+}

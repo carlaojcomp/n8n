@@ -1,0 +1,61 @@
+{
+  "name": "Error Trigger",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "44d4c89a-5831-4bd3-aacc-c77bc2ca84a8",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "carlaojcomp@gmail.com",
+        "subject": "Deu pau moral",
+        "message": "=Fala mano, deu BO no fluxo: {{ JSON.stringify($json, null, 2) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d7e50454-6e7a-4669-bf9f-e9d7ae4cd450",
+      "name": "Send a message",
+      "webhookId": "062e83f2-cb99-418f-91aa-5c3b3be46a89",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "3zB19XVydM0xot0y",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 0,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

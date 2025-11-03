@@ -1,0 +1,764 @@
+{
+  "name": "Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "07a3f522-c5a7-4d25-8668-19181c00460c",
+              "name": "nome",
+              "value": "={{ $json.nome.trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "9fae3a0b-26d2-47ea-b80e-569ff8d88fc2",
+              "name": "e-mail",
+              "value": "={{ $json['e-mail'].toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "f29f8e8b-fd19-4d4e-9b58-b108c07fb425",
+              "name": "Dia e Hora",
+              "value": "={{ $now.format('yyyy-MM-dd H:mm')}}",
+              "type": "string"
+            },
+            {
+              "id": "23cac5e5-f9c6-48b2-8fa7-8af55764c12f",
+              "name": "id",
+              "value": "={{ Date.now() + \"_\" + $json['e-mail'].toLowerCase() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "8be02659-5ef6-43a1-8e55-f6b6684d7fa6",
+      "name": "Edita Campos"
+    },
+    {
+      "parameters": {
+        "formTitle": "Forms de Cria",
+        "formDescription": "Aque formulário firmeza",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "nome",
+              "placeholder": "Digite seu nome",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "e-mail",
+              "fieldType": "email",
+              "placeholder": "Digite seu e-mail",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Produto",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Website"
+                  },
+                  {
+                    "option": "Aplicativo"
+                  },
+                  {
+                    "option": "Painel do Cliente"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Assunto",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Feedback"
+                  },
+                  {
+                    "option": "Dúvida"
+                  },
+                  {
+                    "option": "Problema Técnico"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Mensagem",
+              "fieldType": "textarea",
+              "placeholder": "Digite sua mensagem",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "519e2b94-9338-4da7-b388-a4e4b76b2550",
+      "name": "Envia Formulários",
+      "webhookId": "495f1fa7-92a7-48c8-9898-835d35791de5"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "165mEepdUQn0pXYcuDT4LNDkCHwD78fVxDt_-iTh_H_8",
+          "mode": "list",
+          "cachedResultName": "mensagem",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/165mEepdUQn0pXYcuDT4LNDkCHwD78fVxDt_-iTh_H_8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/165mEepdUQn0pXYcuDT4LNDkCHwD78fVxDt_-iTh_H_8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $json.id }}",
+            "Nome": "={{ $json.nome }}",
+            "E-mail": "={{ $json['e-mail'] }}",
+            "Dia e hora": "={{ $json['Dia e Hora'] }}",
+            "Mensagem": "={{ $json.Mensagem }}",
+            "Produto": "={{ $json.Produto.join(\",\") }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nome",
+              "displayName": "Nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "E-mail",
+              "displayName": "E-mail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Dia e hora",
+              "displayName": "Dia e hora",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Mensagem",
+              "displayName": "Mensagem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Produto",
+              "displayName": "Produto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "4ec88830-3e94-4908-b588-8427e8e8813a",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Cg4N76SrqNnHLtwJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "carlaojcomp@gmail.com",
+        "subject": "Teste do n8n",
+        "message": "=Olá, o usuário {{ $json.Nome }} {{ $json['E-mail'] }}<br> <br>enviou uma mensagem pelo formulário: {{ $json.Mensagem }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        0
+      ],
+      "id": "09cf9d98-069e-4d02-b5ac-3e0208aa0849",
+      "name": "Send a message",
+      "webhookId": "840dce31-eee5-4eb4-8104-67beccc8ac90",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "3zB19XVydM0xot0y",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "### Integração Gmail",
+        "height": 224,
+        "width": 896
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -48,
+        -48
+      ],
+      "typeVersion": 1,
+      "id": "f509d14b-63ed-492d-a457-b27311f78da5",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "28357101-49e2-403c-b28f-63ef26cfbb72",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -96,
+        320
+      ],
+      "id": "20247fa5-6bb8-4445-a0eb-febdb723bd1a",
+      "name": "Webhook",
+      "webhookId": "28357101-49e2-403c-b28f-63ef26cfbb72"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "165mEepdUQn0pXYcuDT4LNDkCHwD78fVxDt_-iTh_H_8",
+          "mode": "list",
+          "cachedResultName": "mensagem",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/165mEepdUQn0pXYcuDT4LNDkCHwD78fVxDt_-iTh_H_8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/165mEepdUQn0pXYcuDT4LNDkCHwD78fVxDt_-iTh_H_8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $json.body.id }}",
+            "Nome": "={{ $json.body.nome }}",
+            "E-mail": "={{ $json.body.email }}",
+            "Dia e hora": "={{ $json.body.data }}",
+            "Mensagem": "={{ $json.body.mensagem }}",
+            "Produto": "={{ $json.body.produto }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nome",
+              "displayName": "Nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "E-mail",
+              "displayName": "E-mail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Dia e hora",
+              "displayName": "Dia e hora",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Mensagem",
+              "displayName": "Mensagem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Produto",
+              "displayName": "Produto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        320
+      ],
+      "id": "78f5114d-6d5c-43fb-9faf-cb2770838904",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Cg4N76SrqNnHLtwJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "### Webhooks",
+        "height": 192,
+        "width": 560
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -176,
+        288
+      ],
+      "typeVersion": 1,
+      "id": "17e67f28-ea24-4a77-a45a-1637c066b21f",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "url": "=https://pokeapi.co/api/v2/pokemon/{{ $json.pokemon }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        160,
+        608
+      ],
+      "id": "7fba1b04-33c7-40b9-af76-ede3016992ed",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a4b616e1-76df-40c4-a152-cd375f3c165c",
+              "name": "pokemon",
+              "value": "pikachu",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -48,
+        608
+      ],
+      "id": "fb53b882-728e-4eb6-b6e7-bb33d08e3670",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "content": "### Obter Pokemon",
+        "height": 224,
+        "width": 800
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -368,
+        544
+      ],
+      "typeVersion": 1,
+      "id": "1741f4ec-fb39-47a8-b313-1256c393e171",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        608
+      ],
+      "id": "88c08d56-4c0c-494d-9fef-ed4b0063f65e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -304,
+        896
+      ],
+      "id": "970d618e-a729-4b5c-8a29-3f7ff366d444",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://news.ycombinator.com/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -96,
+        896
+      ],
+      "id": "131a14f2-9f95-4d30-ad64-c6fce87f18ea",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "Title",
+              "cssSelector": ".titleline",
+              "skipSelectors": ".sitestr, .sitebit, .comhead",
+              "returnArray": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        128,
+        896
+      ],
+      "id": "d1eb08cc-d951-477b-b253-548b33408893",
+      "name": "HTML"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "Title",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        336,
+        896
+      ],
+      "id": "994f4b9f-cb49-44f0-ac97-1ffd7c7a1dbd",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "maxItems": 5
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        1104
+      ],
+      "id": "1b903d61-c4f4-432e-ad35-8cb39913f1c0",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "Title"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        1104
+      ],
+      "id": "badc99d7-7351-4f14-811e-67f475c4d52d",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "sendTo": "carlaojcomp@gmail.com",
+        "subject": "Aqui estão os 5 artigos mais recentes",
+        "message": "=Configura os artigos recentes: <br> <br> {{ $json.Title.join(\"<br> <br>\") }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        160,
+        1104
+      ],
+      "id": "66ec2ce7-0c83-4364-b3ff-93d651fdb54a",
+      "name": "Send a message1",
+      "webhookId": "07e01d80-da23-4041-b016-72e65a7461e1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "3zB19XVydM0xot0y",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Web Scraping de Artigos Científicos",
+        "height": 448,
+        "width": 928
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -384,
+        816
+      ],
+      "typeVersion": 1,
+      "id": "25598068-efbd-4624-95b7-5ae695d4a066",
+      "name": "Sticky Note3"
+    }
+  ],
+  "connections": {
+    "Edita Campos": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envia Formulários": {
+      "main": [
+        [
+          {
+            "node": "Edita Campos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": {
+    "node:Schedule Trigger": {
+      "recurrenceRules": []
+    }
+  },
+  "pinData": {
+    "Envia Formulários": [
+      {
+        "json": {
+          "nome": "l",
+          "e-mail": "tevao2003@gmail.com",
+          "Produto": [
+            "Aplicativo"
+          ],
+          "Assunto": "Problema Técnico",
+          "Mensagem": "ok",
+          "submittedAt": "2025-10-08T11:39:53.297-03:00",
+          "formMode": "test"
+        }
+      }
+    ]
+  },
+  "triggerCount": 3,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

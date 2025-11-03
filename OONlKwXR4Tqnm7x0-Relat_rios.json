@@ -1,0 +1,325 @@
+{
+  "name": "Relatórios",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -144,
+        0
+      ],
+      "id": "730270d1-a802-4d71-b70d-fe97ea0bc5a1",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1333mxHKF6mEI64hzYXXX7H0tyvVI-b4289QNM7nqUYM",
+          "mode": "list",
+          "cachedResultName": "atividades_empresa",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1333mxHKF6mEI64hzYXXX7H0tyvVI-b4289QNM7nqUYM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 724676254,
+          "mode": "list",
+          "cachedResultName": "atividades_empresa.csv",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1333mxHKF6mEI64hzYXXX7H0tyvVI-b4289QNM7nqUYM/edit#gid=724676254"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        304,
+        0
+      ],
+      "id": "1b8ca182-bbd7-41e5-a385-8952c7856ca4",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Cg4N76SrqNnHLtwJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1529014-b3f9-44d7-b3bf-bd7737e6b544",
+              "name": "Data",
+              "value": "={{ $today.minus({month:1}).startOf(\"month\").format('yyyy-MM-dd')}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -128,
+        -176
+      ],
+      "id": "75698f41-379e-4bc0-9ad2-df30e3276a2f",
+      "name": "Data dinâmica",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "31a0ae10-17c5-4521-bf02-5897ca9ac8a9",
+              "name": "Data Início",
+              "value": "={{ DateTime.fromObject({year:2025, month:08, day:01}).toFormat('yyyy-MM-dd') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        64,
+        0
+      ],
+      "id": "8e34231e-36fd-46c3-b5c0-8beaea89023b",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0e077601-3236-4e8b-a4dc-d469a22604ba",
+              "leftValue": "={{ $json.data }}",
+              "rightValue": "={{ $('Edit Fields').item.json['Data Início'] }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "after"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        544,
+        0
+      ],
+      "id": "3bfebdfc-c0e4-4e94-b499-675c1004a734",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "dados",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        752,
+        0
+      ],
+      "id": "d457326a-20e6-4e38-b159-32e9e8fdc50b",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        896,
+        208
+      ],
+      "id": "4c67eb32-507f-421d-91c1-7cc54b40d999",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "JuKJLQwwYpoKI0MK",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Faça um resumo executivo do relatório abaixo, pronto para ser enviado por email.​\n\n- Destaque apenas os pontos mais relevantes e críticos, agrupando informações semelhantes.​\n\n- Use markdown para organizar o texto em parágrafos claros e listas com marcadores quando necessário.​\n\n- Retorne direto o resumo, sem introduções como \"aqui está\" ou mensagens adicionais.​\n\n- Finalize o email sem saudações ou assinaturas.​\n\nRelatório: {{ $json.text }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        1312,
+        0
+      ],
+      "id": "b4f216f0-591e-4669-9aa1-75e75c5f240f",
+      "name": "Resumo"
+    },
+    {
+      "parameters": {
+        "mode": "markdownToHtml",
+        "markdown": "={{ $json.text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.markdown",
+      "typeVersion": 1,
+      "position": [
+        1664,
+        0
+      ],
+      "id": "7a3295fe-856f-4db1-9c3e-3796a9ea4a70",
+      "name": "Markdown"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Aja como um analista estratégico que prepara relatórios executivos para a diretoria. Hoje é dia primeiro do mês, analise a lista de atividades da empresa do mês passado e extraia insights. ​\n\n- Retorne o texto sem formatação (ex: em negrito usando *), apenas com quebra de linhas e parágrafos. ​\n\n- Inicie apenas com uma frase de introdução, sem outras informações. ​\n\n- Faça um resumo das atividades de cada departamento, destacando primeiro as de maior prioridade. ​\n\n- Identifique tarefas que estão atrasadas ou em revisão e explique os riscos potenciais. ​\n\n- Aponte quais áreas tiveram mais entregas concluídas e quais ainda têm maior volume de pendências. ​\n\n- Finalize com recomendações práticas para a diretoria priorizar recursos no próximo trimestre. ​\n\n- Não adicione mensagens de encerramento ao final do texto. ​\n\n\n{{ JSON.stringify($json, null, 2) }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        960,
+        0
+      ],
+      "id": "74974dcd-2d66-4e3e-b5d4-fe805d50dce9",
+      "name": "Análise"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Análise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Análise",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Resumo",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resumo": {
+      "main": [
+        [
+          {
+            "node": "Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown": {
+      "main": [
+        []
+      ]
+    },
+    "Análise": {
+      "main": [
+        [
+          {
+            "node": "Resumo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 0,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

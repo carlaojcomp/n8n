@@ -1,0 +1,283 @@
+{
+  "name": "Análise Sentimentos",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1-CMZqpQNc0CU0w55Jo69H-tevMDaSRZqNV6DpeWTBHE",
+          "mode": "list",
+          "cachedResultName": "feedbacks",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-CMZqpQNc0CU0w55Jo69H-tevMDaSRZqNV6DpeWTBHE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2048755653,
+          "mode": "list",
+          "cachedResultName": "feedbacks.csv",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-CMZqpQNc0CU0w55Jo69H-tevMDaSRZqNV6DpeWTBHE/edit#gid=2048755653"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "42952701-098d-4403-8fd8-e5a1b0d979c8",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "EEDneFj74xQQyB8T",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d1826742-1b0c-42a7-981a-0a44d04cfe80",
+              "name": "name",
+              "value": "={{ $json.nome }}",
+              "type": "string"
+            },
+            {
+              "id": "5a3059b9-2650-4a67-9b11-6efe93ec30e1",
+              "name": "email",
+              "value": "={{ $json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "44ffe089-d89b-4d8b-bd19-c542f2608f5c",
+              "name": "comentário",
+              "value": "={{ $json['comentário'] }}",
+              "type": "string"
+            },
+            {
+              "id": "8883c5b0-eaf6-4d32-9b8b-85955555e4c0",
+              "name": "data",
+              "value": "={{ $json.data }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "12f5ae87-c03b-4d01-aa84-779849a20a16",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "maxItems": 5
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "b9fc60a8-d205-45ef-8968-281daaa5771c",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        624,
+        0
+      ],
+      "id": "0c405dd6-f72b-46ac-a8e8-865f4436129b",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        -16
+      ],
+      "id": "ae3cf8d7-4637-41d1-bbb8-575607f45481",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json['comentário'] }}",
+        "options": {
+          "categories": "Positivo, Neutro, Negativo"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.sentimentAnalysis",
+      "typeVersion": 1.1,
+      "position": [
+        832,
+        96
+      ],
+      "id": "f62f2a54-6718-465f-afd7-8c7daedfda0d",
+      "name": "Sentiment Analysis"
+    },
+    {
+      "parameters": {
+        "model": "meta-llama/llama-4-maverick-17b-128e-instruct",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        768,
+        304
+      ],
+      "id": "61930f76-fae4-487a-8e29-b8a09639dec4",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "dxygE2nhMwxjt7g3",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1232,
+        224
+      ],
+      "id": "d5ce5a0d-526f-4d6b-8b10-b017041c7fee",
+      "name": "Wait",
+      "webhookId": "972e0942-5623-4ed3-ae4b-95da2d415f09"
+    }
+  ],
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sentiment Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sentiment Analysis": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Sentiment Analysis",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 0,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
